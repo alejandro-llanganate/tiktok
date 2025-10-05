@@ -1,0 +1,53 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import DeviceDemo from '../components/DeviceDemo.astro';
+import SplashScreen from '../components/SplashScreen.astro';
+import '../styles/global.css';
+
+// Preload critical assets
+const faviconImg = await getImage({src: '/favicon.png', width: 32, height: 32});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Demo interactivo de Donaya - Experimenta cómo funciona nuestra plataforma de donaciones" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href={faviconImg.src} />
+    <meta name="generator" content={Astro.generator} />
+    <title>Demo - Donaya</title>
+    <ViewTransitions />
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Demo - Donaya" />
+    <meta property="og:description" content="Demo interactivo de Donaya - Experimenta cómo funciona nuestra plataforma de donaciones" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:image" content="https://donaya.dev/og-image.jpg" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@payflo_dev" />
+    <meta name="twitter:title" content="Demo - Donaya" />
+    <meta name="twitter:description" content="Demo interactivo de Donaya - Experimenta cómo funciona nuestra plataforma de donaciones" />
+    <meta name="twitter:image" content="https://donaya.dev/twitter-image.jpg" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Splash Screen -->
+    <SplashScreen />
+    
+    <!-- Main Demo Content -->
+    <main id="main-content" class="flex-grow">
+      <DeviceDemo />
+    </main>
+    <Footer />
+  </body>
+</html>

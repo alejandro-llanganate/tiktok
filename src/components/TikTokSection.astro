@@ -1,0 +1,306 @@
+---
+// TikTok-style video section component
+---
+
+<div class="min-h-screen bg-black flex items-center justify-center p-4">
+  <div class="w-full max-w-sm h-[600px] bg-black rounded-2xl overflow-hidden relative shadow-2xl">
+    <!-- Video Container -->
+    <div class="relative w-full h-full">
+      <!-- Main Video -->
+      <video 
+        id="main-video" 
+        class="w-full h-full object-cover" 
+        autoplay 
+        muted 
+        loop
+        playsinline
+      >
+        <source src="/videos/demo-video-1.mp4" type="video/mp4">
+        Tu navegador no soporta videos.
+      </video>
+      
+      <!-- Video Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+      
+      <!-- Video Info -->
+      <div class="absolute bottom-4 left-4 right-16 text-white">
+        <div class="flex items-center space-x-2 mb-2">
+          <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+            <span class="text-black font-bold text-sm">AL</span>
+          </div>
+          <span class="font-semibold text-sm">@alejandro.llanganate</span>
+        </div>
+        <p class="text-sm mb-3">¡Descubre cómo Donaya está revolucionando las donaciones! 💝</p>
+        <div class="flex items-center space-x-4 text-xs">
+          <span>#Donaya</span>
+          <span>#Donaciones</span>
+          <span>#ImpactoSocial</span>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="absolute right-4 bottom-4 flex flex-col items-center space-y-4">
+        <!-- Like Button -->
+        <button class="flex flex-col items-center space-y-1 text-white hover:text-red-500 transition-colors">
+          <div class="w-12 h-12 bg-black/30 rounded-full flex items-center justify-center backdrop-blur-sm">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold">2.1K</span>
+        </button>
+        
+        <!-- Comment Button -->
+        <button class="flex flex-col items-center space-y-1 text-white hover:text-blue-400 transition-colors">
+          <div class="w-12 h-12 bg-black/30 rounded-full flex items-center justify-center backdrop-blur-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold">156</span>
+        </button>
+        
+        <!-- Share Button -->
+        <button class="flex flex-col items-center space-y-1 text-white hover:text-green-400 transition-colors">
+          <div class="w-12 h-12 bg-black/30 rounded-full flex items-center justify-center backdrop-blur-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold">89</span>
+        </button>
+        
+        <!-- Profile Button -->
+        <button class="w-12 h-12 bg-gradient-to-r from-donaya-turquoise to-donaya-orange rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
+          AL
+        </button>
+      </div>
+      
+      <!-- Video Navigation -->
+      <div class="absolute top-4 right-4 flex flex-col space-y-2">
+        <button class="w-8 h-8 bg-black/30 rounded-full flex items-center justify-center backdrop-blur-sm text-white hover:bg-white/20 transition-colors" onclick="previousVideo()">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button class="w-8 h-8 bg-black/30 rounded-full flex items-center justify-center backdrop-blur-sm text-white hover:bg-white/20 transition-colors" onclick="nextVideo()">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Video container styles */
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  /* Smooth transitions */
+  .video-transition {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  /* Custom scrollbar for video list */
+  .video-list::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .video-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+  }
+  
+  .video-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  // Video data
+  const videos = [
+    {
+      id: 1,
+      src: '/videos/demo-video-1.mp4',
+      title: '¡Descubre cómo Donaya está revolucionando las donaciones! 💝',
+      user: '@alejandro.llanganate',
+      likes: 2100,
+      comments: 156,
+      shares: 89,
+      hashtags: ['#Donaya', '#Donaciones', '#ImpactoSocial']
+    },
+    {
+      id: 2,
+      src: '/videos/demo-video-2.mp4',
+      title: 'El futuro de las donaciones digitales está aquí 🚀',
+      user: '@donaya.official',
+      likes: 3200,
+      comments: 234,
+      shares: 156,
+      hashtags: ['#Tecnologia', '#Futuro', '#Digital']
+    },
+    {
+      id: 3,
+      src: '/videos/demo-video-3.mp4',
+      title: 'Transformando vidas, una donación a la vez ❤️',
+      user: '@impacto.social',
+      likes: 4500,
+      comments: 312,
+      shares: 201,
+      hashtags: ['#Transformacion', '#Vidas', '#Cambio']
+    }
+  ];
+  
+  let currentVideoIndex = 0;
+  let isPlaying = true;
+  
+  // Initialize TikTok section
+  function initTikTokSection() {
+    const mainVideo = document.getElementById('main-video');
+    if (mainVideo) {
+      loadVideo(currentVideoIndex);
+      
+      // Add touch/swipe support
+      let startY = 0;
+      let startX = 0;
+      
+      mainVideo.addEventListener('touchstart', (e) => {
+        startY = e.touches[0].clientY;
+        startX = e.touches[0].clientX;
+      });
+      
+      mainVideo.addEventListener('touchend', (e) => {
+        const endY = e.changedTouches[0].clientY;
+        const endX = e.changedTouches[0].clientX;
+        const diffY = startY - endY;
+        const diffX = startX - endX;
+        
+        // Vertical swipe
+        if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
+          if (diffY > 0) {
+            nextVideo(); // Swipe up
+          } else {
+            previousVideo(); // Swipe down
+          }
+        }
+        
+        // Horizontal swipe
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+          if (diffX > 0) {
+            // Swipe left - like
+            likeVideo();
+          } else {
+            // Swipe right - share
+            shareVideo();
+          }
+        }
+      });
+    }
+  }
+  
+  // Load video
+  function loadVideo(index) {
+    const video = videos[index];
+    const mainVideo = document.getElementById('main-video');
+    
+    if (mainVideo && video) {
+      mainVideo.src = video.src;
+      updateVideoInfo(video);
+    }
+  }
+  
+  // Update video information
+  function updateVideoInfo(video) {
+    // Update user info
+    const userElements = document.querySelectorAll('[data-user]');
+    userElements.forEach(el => {
+      el.textContent = video.user;
+    });
+    
+    // Update title
+    const titleElements = document.querySelectorAll('[data-title]');
+    titleElements.forEach(el => {
+      el.textContent = video.title;
+    });
+    
+    // Update stats
+    const likesElement = document.querySelector('[data-likes]');
+    if (likesElement) likesElement.textContent = formatNumber(video.likes);
+    
+    const commentsElement = document.querySelector('[data-comments]');
+    if (commentsElement) commentsElement.textContent = formatNumber(video.comments);
+    
+    const sharesElement = document.querySelector('[data-shares]');
+    if (sharesElement) sharesElement.textContent = formatNumber(video.shares);
+  }
+  
+  // Next video
+  function nextVideo() {
+    currentVideoIndex = (currentVideoIndex + 1) % videos.length;
+    loadVideo(currentVideoIndex);
+  }
+  
+  // Previous video
+  function previousVideo() {
+    currentVideoIndex = currentVideoIndex === 0 ? videos.length - 1 : currentVideoIndex - 1;
+    loadVideo(currentVideoIndex);
+  }
+  
+  // Like video
+  function likeVideo() {
+    const currentVideo = videos[currentVideoIndex];
+    currentVideo.likes += 1;
+    updateVideoInfo(currentVideo);
+    
+    // Add like animation
+    const likeButton = document.querySelector('[data-like-button]');
+    if (likeButton) {
+      likeButton.classList.add('animate-pulse');
+      setTimeout(() => {
+        likeButton.classList.remove('animate-pulse');
+      }, 300);
+    }
+  }
+  
+  // Share video
+  function shareVideo() {
+    const currentVideo = videos[currentVideoIndex];
+    currentVideo.shares += 1;
+    updateVideoInfo(currentVideo);
+    
+    // Add share animation
+    const shareButton = document.querySelector('[data-share-button]');
+    if (shareButton) {
+      shareButton.classList.add('animate-pulse');
+      setTimeout(() => {
+        shareButton.classList.remove('animate-pulse');
+      }, 300);
+    }
+  }
+  
+  // Format numbers (1.2K, 1.5M, etc.)
+  function formatNumber(num) {
+    if (num >= 1000000) {
+      return (num / 1000000).toFixed(1) + 'M';
+    } else if (num >= 1000) {
+      return (num / 1000).toFixed(1) + 'K';
+    }
+    return num.toString();
+  }
+  
+  // Initialize when DOM is loaded
+  document.addEventListener('DOMContentLoaded', initTikTokSection);
+  
+  // Make functions globally available
+  window.nextVideo = nextVideo;
+  window.previousVideo = previousVideo;
+  window.likeVideo = likeVideo;
+  window.shareVideo = shareVideo;
+</script>
